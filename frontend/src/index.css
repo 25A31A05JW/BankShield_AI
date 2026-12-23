@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-navy-950: #060D1A;
+  --color-navy-900: #0B1528;
+  --color-navy-850: #0F1C34;
+  --color-navy-800: #132340;
+  --color-navy-700: #1B2D4F;
+  --color-navy-600: #27406B;
+
+  --color-accent-blue: #3B82F6;
+  --color-accent-cyan: #22D3EE;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #060D1A;
+    color: #E6EEF8;
+    font-family: "DM Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060D1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1B2D4F;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #27406B;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth scan progress and ring transitions */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-fade-in {
+  animation: subtleFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rotate-slow {
+  animation: rotateSlow 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-fade-in,
+  .animate-rotate-slow {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CyberBank Shield",
+  "description": "Banking domain spoofing and phishing threat detection dashboard ready for Flask REST API integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
